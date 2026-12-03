@@ -417,14 +417,36 @@ export const MEMORIAL_CATEGORIES = CATEGORY_DETAILS.map((category) => {
 });
 
 export const GALLERY = [
-  { id: 'companion', cat: 'Monuments', title: 'Dual-Panel Companion Monument', text: 'Balanced horizontal tablet with a pitched granite base in natural light.', image: 'companion', alt: 'Dual-panel granite companion monument on a pitched base in a green cemetery lawn', ratio: '4/2.5' },
-  { id: 'bench', cat: 'Benches', title: 'Curved Garden Memorial Bench', text: 'Warm mahogany polished seat paired with solid pitched granite supports.', image: 'bench', alt: 'A person seated on a curved granite memorial bench beside a garden path', ratio: '4/3' },
-  { id: 'materials', cat: 'Materials', title: 'Monumental Granite Study', text: 'Polished and honed mineral surfaces comparing grey, black, and mahogany grain.', image: 'materials', alt: 'Four granite samples in grey, black and mahogany on a wooden workbench', ratio: '1/1' },
-  { id: 'classic', cat: 'Monuments', title: 'Classic Georgia Gray, Sculpted Serpentine Top', text: 'A pale upright tablet with carved scrollwork, set among live oaks.', image: 'heroFlat', alt: 'A pale granite upright monument with carved scrollwork beneath live oaks', ratio: '5/4' },
-  { id: 'relief', cat: 'Materials', title: 'Hand-Finished Oak Leaf & Acorn Relief', text: 'Botanical relief carved by hand in the studio.', image: 'craft', alt: 'A craftsman’s hands finishing an oak leaf and acorn relief on a block of granite', ratio: '3/2' },
-  { id: 'grounds', cat: 'Monuments', title: 'Quiet Grounds & Enduring Family Stones', text: 'Cemetery grounds under mature trees.', image: 'heritage', alt: 'Sunlit cemetery grounds with old trees and family stones', ratio: '4/3' },
-];
+  // Monuments
+  { id: 'companion', cat: 'Monuments', title: 'Dual-Panel Companion Monument', text: 'Balanced horizontal tablet with a pitched granite base.', image: 'companion', alt: 'Dual-panel granite companion monument', ratio: '4/2.5' },
+  { id: 'classic', cat: 'Monuments', title: 'Classic Georgia Gray Monument', text: 'A pale upright tablet with carved scrollwork.', image: 'heroFlat', alt: 'Classic Georgia Gray monument', ratio: '5/4' },
+  { id: 'grounds', cat: 'Monuments', title: 'Quiet Grounds & Family Stones', text: 'Cemetery grounds under mature trees.', image: 'heritage', alt: 'Cemetery grounds with family stones', ratio: '4/3' },
+  { id: 'single-1', cat: 'Monuments', title: 'Single Granite Monument', text: 'A lasting individual tribute.', image: singleMonument1, alt: 'Single granite monument', ratio: '4/3' },
+  { id: 'single-2', cat: 'Monuments', title: 'Sculpted Monument Design', text: 'A carefully finished upright memorial.', image: singleMonument2, alt: 'Sculpted monument design', ratio: '4/3' },
+  { id: 'single-3', cat: 'Monuments', title: 'Traditional Stone Monument', text: 'Traditional granite craftsmanship.', image: singleMonument3, alt: 'Traditional stone monument', ratio: '4/3' },
+  { id: 'single-4', cat: 'Monuments', title: 'Architectural Monument', text: 'An elegant architectural profile.', image: singleMonument4, alt: 'Architectural monument', ratio: '4/3' },
+  { id: 'premium-1', cat: 'Monuments', title: 'Premium Monument', text: 'Distinctive form and finish.', image: premium1, alt: 'Premium monument', ratio: '4/3' },
+  { id: 'premium-2', cat: 'Monuments', title: 'Premium Granite Memorial', text: 'A refined memorial design.', image: premium2, alt: 'Premium granite memorial', ratio: '4/3' },
+  { id: 'premium-3', cat: 'Monuments', title: 'Custom Monument Design', text: 'A custom stonework design.', image: premium3, alt: 'Custom monument', ratio: '4/3' },
+  { id: 'premium-4', cat: 'Monuments', title: 'Sculpted Premium Memorial', text: 'Carefully crafted stone details.', image: premium4, alt: 'Sculpted premium memorial', ratio: '4/3' },
+  { id: 'premium-5', cat: 'Monuments', title: 'Premium Family Tribute', text: 'An enduring family memorial.', image: premium5, alt: 'Premium family tribute', ratio: '4/3' },
+  { id: 'slant-1', cat: 'Monuments', title: 'Classic Slant Memorial', text: 'A lower angled granite profile.', image: slant1, alt: 'Classic slant memorial', ratio: '4/3' },
+  { id: 'slant-2', cat: 'Monuments', title: 'Serpentine Slant', text: 'A shaped slant memorial.', image: slant2, alt: 'Serpentine slant memorial', ratio: '4/3' },
+  { id: 'slant-3', cat: 'Monuments', title: 'Companion Slant', text: 'A shared memorial design.', image: slant3, alt: 'Companion slant memorial', ratio: '4/3' },
+  { id: 'slant-4', cat: 'Monuments', title: 'Angled Granite Memorial', text: 'A carefully finished angled face.', image: slant4, alt: 'Angled granite memorial', ratio: '4/3' },
+  { id: 'slant-5', cat: 'Monuments', title: 'Slant Stone Detail', text: 'A lasting stone tribute.', image: slant5, alt: 'Slant stone detail', ratio: '4/3' },
 
+  // Benches
+  { id: 'bench', cat: 'Benches', title: 'Curved Garden Memorial Bench', text: 'Warm mahogany polished seat paired with solid granite supports.', image: 'bench', alt: 'Curved granite memorial bench', ratio: '4/3' },
+  { id: 'bench-2', cat: 'Benches', title: 'Granite Memorial Bench', text: 'A traditional memorial bench.', image: bench2, alt: 'Granite memorial bench', ratio: '4/3' },
+  { id: 'bench-3', cat: 'Benches', title: 'Garden Memorial Seating', text: 'A place to sit and remember.', image: bench3, alt: 'Garden memorial seating', ratio: '4/3' },
+  { id: 'bench-4', cat: 'Benches', title: 'Stone Bench Detail', text: 'Carefully finished memorial seating.', image: bench4, alt: 'Stone bench detail', ratio: '4/3' },
+  { id: 'bench-5', cat: 'Benches', title: 'Memorial Bench Design', text: 'A lasting garden tribute.', image: bench5, alt: 'Memorial bench design', ratio: '4/3' },
+
+  // Materials
+  { id: 'materials', cat: 'Materials', title: 'Monumental Granite Study', text: 'Polished and honed mineral surfaces.', image: 'materials', alt: 'Granite samples', ratio: '1/1' },
+  { id: 'relief', cat: 'Materials', title: 'Hand-Finished Oak Leaf & Acorn Relief', text: 'Botanical relief carved by hand.', image: 'craft', alt: 'Hand-finished granite relief', ratio: '3/2' },
+];
 export const FAQS = [
   { cat: 'Design', q: 'Where do we begin?', a: 'With a conversation. Share your details through the consultation form or call us, and we will arrange an in-person or telephone design consultation. There is no obligation.' },
   { cat: 'Design', q: 'Can we personalise the lettering and emblems?', a: 'Yes. Our designers balance classical serif inscriptions, meaningful emblems, and family dates in full-scale proofs before any stone is cut.' },
