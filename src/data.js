@@ -325,11 +325,7 @@ export const CATEGORY_GALLERIES = {
     'Vase Opening and Insert Detail', 'Carved Floral Accent', 'Granite Color Pairing', 'Vase Mounting Detail',
     'Memorial Arrangement View', 'Installed Flower Vase',
   ]),
-  inscriptions: makeCategoryGallery('inscriptions', 'Inscriptions', [
-    'Traditional Serif Lettering', 'Hand-Cut Inscription Detail', 'Family Name Layout', 'Dates and Dedication',
-    'Carved Emblem with Lettering', 'Deep V-Cut Lettering', 'Gold-Leafted Inscription', 'Polished Face Contrast',
-    'Proofed Memorial Layout', 'Finished Inscription Detail',
-  ]),
+
 };
 
 const CATEGORY_DETAILS = [

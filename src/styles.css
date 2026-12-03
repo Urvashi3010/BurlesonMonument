@@ -431,3 +431,38 @@ figcaption{display:flex;flex-direction:column;gap:2px}
     max-height: 55vh;
   }
 }
+
+/* Inscription text-only collection */
+.inscriptions-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+}
+
+.inscription-item {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line, #ded8ce);
+}
+
+.inscription-number {
+  flex: 0 0 28px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted, #8b8175);
+}
+
+.inscription-text {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink, #2c2824);
+}
+
+@media (max-width: 700px) {
+  .inscriptions-list {
+    grid-template-columns: 1fr;
+  }
+}

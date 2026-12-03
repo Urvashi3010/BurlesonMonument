@@ -21,6 +21,108 @@ export default function MemorialDetail({ slug }) {
     <PageHero eyebrow="Not found" title="That memorial could not be" em="found."><Link to="/memorials" className="text-link">Back to all memorials <Arrow /></Link></PageHero>
   );
 
+    if (slug === 'inscriptions') {
+    const inscriptions = [
+      'At Rest',
+      'In Gods Care',
+      'In Heaven',
+      'Gone Home',
+      'In Loving Memory',
+      'In Loving Memory of',
+      'Together Forever',
+      'We Miss You',
+      'We Love You',
+      'Forever Missed',
+      'Forever Loved',
+      'Faithful Forever',
+      'A Loving Companion',
+      'Forever In Our Hearts',
+      'Our Little Angel',
+      'Eternal Love',
+      'Our Love is Eternal',
+      'Rest In Peace',
+      'One Of A Kind',
+      'In Memoriam',
+      'In Remembrance',
+      'Precious Memories',
+      'Sweet Memories',
+      "We'll be Together Again",
+      'We Will Meet Again',
+      'Devoted In Love',
+      'Until We Meet Again',
+      'Always In Our Hearts',
+      'An Unforgettable Person',
+      'A Friend In Deed',
+      'A Special Kind Of Love',
+      'Gone But Not Forgotten',
+      'A Sharing Caring Person',
+      'Life if Not Forever, Love Is',
+      'A Loving Companion',
+      'The Best Is Yet To Come',
+      'Because He (She) Cared',
+      'Brave In Spirit, Stong in Love',
+      'Everybodys Best Friend',
+      'Faith Hope And Courage',
+      'Your light Will Shine Forever',
+      'My Lifetime Companion',
+      'He (She) Inspired Us All',
+      'Strong in Love, Brave in Spirit',
+      'An Inspiration to all of Us',
+      'Darling, We Miss You',
+      'A Love True and Constant',
+      'A Loving Husband / Wife / Father / Mother',
+      'A Woman (Man) of Grace and Dignity',
+      'Always a Gentleman (Lady)',
+      'He (She) Ask For So Little, But Gave So Much',
+      'Consistent Of Faith, Generous By Heart',
+      'He (She) Enriched Our Lives',
+      'He(She) Lived To Help Others',
+      'He (She)Touched The Lives Of Many',
+      'He (She) Will Never Be Forgotten',
+      'In One of the Stars I shall Be Living',
+      'Love Is A Light That Never Dims',
+      'May His (Her) Light Guide You',
+      'Morn Not My Death, But Celebrate My Life',
+      'We Remember How You Loved Us',
+      'What We Keep in Memory Is Ours Forever',
+      'Wonderful Was Your Love For Us',
+      'In Heaven Too, Will Have Our Hand',
+    ];
+
+    return (
+      <>
+        <PageHero
+          eyebrow={`${memorial.no} · ${memorial.tag}`}
+          title={memorial.name}
+          crumbs={[
+            { label: 'Home', to: '/' },
+            { label: 'Memorials', to: '/memorials' },
+            { label: memorial.name },
+          ]}
+        >
+          Burleson Monuments offers Inscriptions on our Markers, Monuments, Cremation Memorials and Memorial Benches. Below you will find our many options at which we hope will be helpful in personalizing a forever detail.
+        </PageHero>
+
+        <section className="section section-tight">
+          <div className="wrap">
+            <div className="inscriptions-list">
+              {inscriptions.map((item, index) => (
+                <div className="inscription-item" key={index}>
+                  <span className="inscription-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="inscription-text">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <CtaBand />
+      </>
+    );
+  }
+
   const gallery = memorial.gallery;
   const cover = gallery[0];
   const lightboxItems = gallery.filter((image) => availablePhotos[image.id]).map((image) => availablePhotos[image.id]);
