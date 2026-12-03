@@ -175,7 +175,6 @@ export default function MemorialDetail({ slug }) {
         <div className="wrap">
           <Reveal className="memorial-gallery-heading">
             <div><p className="eyebrow">{gallery.length} image slots · {lightboxItems.length} {lightboxItems.length === 1 ? 'photo' : 'photos'} ready</p><h2 className="h2">A closer look at {memorial.name}</h2></div>
-            <p className="muted small">Add files named 01.jpg–10.jpg under public/images/memorials/{memorial.slug}/. Loaded photos open in the Lightbox.</p>
           </Reveal>
           <div className="memorial-gallery">
             {gallery.map((image, index) => (
