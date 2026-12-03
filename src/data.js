@@ -11,6 +11,54 @@ import swMahogany from './images/sw-mahogany.jpg';
 import swRose from './images/sw-rose.jpg';
 import swPearl from './images/sw-pearl.jpg';
 
+// Memorial category images
+import singleMarker1 from './images/single-marker-granite-01.webp';
+import singleMarker2 from './images/single-marker-bronze-01.jpg';
+
+import singleMonument1 from './images/hero-arch.jpg';
+import singleMonument2 from './images/hero-flat.jpg';
+import singleMonument3 from './images/heritage.jpg';
+
+import companionMonument1 from './images/companion.jpg';
+
+import cremation1 from './images/cremation-memorial-01.jpg';
+
+import bench1 from './images/bench.jpg';
+import bench2 from './images/memorial-benche-01.jpg';
+
+import premium1 from './images/premium-monument-01.webp';
+import premium2 from './images/premium-monument-02.jpg';
+import premium3 from './images/premium-monument-03.jpg';
+import premium4 from './images/premium-monument-04.avif';
+import premium5 from './images/premium-monument-05.jpg';
+
+import memorialPhoto1 from './images/memorial-photo-01.jpg';
+
+import slant1 from './images/single-slant-memorial-01.jpg';
+
+import bronzePlaque1 from './images/bronze-plaque-01.jpg';
+
+import laser1 from './images/laser-etching-01.jpg';
+
+import child1 from './images/child-memorial-01.jpg';
+import child2 from './images/child-memorial-02.jpg';
+import child3 from './images/child-memorial-03.jpg';
+import child4 from './images/child-memorial-04.jpg';
+import child5 from './images/child-memorial-05.webp';
+
+import pet1 from './images/pet-memorial-01.jpg';
+import pet2 from './images/pet-memorial-02.jpg';
+import pet3 from './images/pet-memorial-03.jpg';
+import pet4 from './images/pet-memorial-04.jpg';
+import pet5 from './images/pet-memorial-05.jpg';
+
+import vase1 from './images/flower-vases-01.jpg';
+import vase2 from './images/flower-vases-02.jpg';
+import vase3 from './images/flower-vases-03.jpg';
+import vase4 from './images/flower-vases-04.webp';
+import vase5 from './images/flower-vases-05.jpg';
+import vase6 from './images/flower-vases-06.jpg';
+
 export const BUSINESS = {
   name: 'Burleson Monuments',
   legal: 'Burleson Monument Design & Mfg., Inc.',
@@ -81,6 +129,241 @@ export const MEMORIALS = [
     finish: 'Polished inscription panel with pitched granite supports', setting: 'Placed on a prepared base in garden or cemetery grounds',
     image: 'bench', imageAlt: 'A curved granite memorial bench with a mahogany seat beside a garden path' },
 ];
+
+const CATEGORY_IMAGE_ASSETS = {
+  'single-markers': [singleMarker1, singleMarker2],
+
+  'companion-markers': [],
+
+  'single-monuments': [
+    singleMonument1,
+    singleMonument2,
+    singleMonument3,
+  ],
+
+  'companion-monuments': [companionMonument1],
+
+  'cremation-memorials': [cremation1],
+
+  'memorial-benches': [bench1, bench2],
+
+  'premium-monuments': [
+    premium1, premium2, premium3, premium4, premium5,
+  ],
+
+  'memorial-photos': [memorialPhoto1],
+
+  'slant-markers': [slant1],
+
+  'bronze-markers': [singleMarker2],
+
+  'bronze-plaques': [bronzePlaque1],
+
+  'laser-etching': [laser1],
+
+  'child-memorials': [
+    child1, child2, child3, child4, child5,
+  ],
+
+  'pet-memorials': [
+    pet1, pet2, pet3, pet4, pet5, pet6,
+  ],
+
+  'flower-vases': [
+    vase1, vase2, vase3, vase4, vase5, vase6,
+  ],
+
+  'inscriptions': [],
+};
+
+const makeCategoryGallery = (slug, category, titles) => {
+  const images = CATEGORY_IMAGE_ASSETS[slug] || [];
+
+  return images.map((image, index) => {
+    const slot = String(index + 1).padStart(2, '0');
+    const title = titles[index] || `${category} ${slot}`;
+
+    return {
+      id: `${slug}-${slot}`,
+      slot,
+      cat: category,
+      title,
+      text: `${title} from the ${category.toLowerCase()} collection.`,
+      image,
+      alt: `${title} in the ${category.toLowerCase()} collection.`,
+    };
+  });
+};
+
+export const CATEGORY_GALLERIES = {
+  'single-markers': makeCategoryGallery('single-markers', 'Single Markers', [
+    'Classic Flat Marker', 'Bevel-Edge Marker', 'Serpentine Marker', 'Polished Granite Face', 'Rock-Pitched Edge Detail',
+    'Raised Lettering Detail', 'Custom Emblem Layout', 'Black Granite Finish', 'Marker and Base Profile', 'Installed Lawn View',
+  ]),
+  'companion-markers': makeCategoryGallery('companion-markers', 'Companion Markers', [
+    'Wide Flat Companion Marker', 'Companion Bevel Design', 'Paired Inscription Panels', 'Shared Family Emblem',
+    'Polished Face Detail', 'Rock-Pitched Border', 'Georgia Gray Finish', 'Black Granite Finish',
+    'Marker and Base Profile', 'Installed Companion Marker',
+  ]),
+  'single-monuments': makeCategoryGallery('single-monuments', 'Single Monuments', [
+    'Sculpted Serpentine Monument', 'Oval-Top Monument', 'Architectural Flat-Top Monument', 'Rock-Pitched Margin',
+    'Polished Georgia Gray Face', 'Hand-Cut Lettering Detail', 'Carved Botanical Emblem', 'Black Granite Finish',
+    'Monument and Base Profile', 'Installed Garden View',
+  ], 'heroArch'),
+  'companion-monuments': makeCategoryGallery('companion-monuments', 'Companion Monuments', [
+    'Georgia Gray Companion Monument', 'Serpentine-Top Companion Design', 'Pitched-Top Tablet', 'Balanced Double Inscription',
+    'Shared Carved Emblem', 'Polished Face Detail', 'Rock-Pitched Base', 'Mahogany Granite Finish',
+    'Monument and Base Profile', 'Installed Family Memorial',
+  ], 'companion'),
+  'cremation-memorials': makeCategoryGallery('cremation-memorials', 'Cremation Memorials', [
+    'Compact Granite Tablet', 'Cremation Garden Marker', 'Memorial with Niche', 'Family Remembrance Design',
+    'Polished Inscription Face', 'Honed Granite Finish', 'Carved Emblem Detail', 'Granite Color Study',
+    'Base and Setting Detail', 'Installed Reflection Garden',
+  ]),
+  'memorial-benches': makeCategoryGallery('memorial-benches', 'Memorial Benches', [
+    'Curved Garden Memorial Bench', 'Straight Granite Bench', 'Bench with Inscription Panel', 'Polished Seat Detail',
+    'Pitched Granite Supports', 'Mahogany Granite Finish', 'Engraved Dedication Detail', 'Bench End Profile',
+    'Garden Placement View', 'Installed Memorial Seat',
+  ], 'bench'),
+  'premium-monuments': makeCategoryGallery('premium-monuments', 'Premium Monuments', [
+    'Sculpted Premium Monument', 'Multi-Piece Family Design', 'Custom Serpentine Profile', 'Hand-Finished Stonework',
+    'Premium Granite Color', 'Inlaid Emblem Detail', 'Deep-Carved Lettering', 'Polished and Honed Contrast',
+    'Monument Proportion Study', 'Installed Estate Memorial',
+  ]),
+  'memorial-photos': makeCategoryGallery('memorial-photos', 'Memorial Photos', [
+    'Oval Ceramic Portrait', 'Rectangular Memorial Portrait', 'Portrait with Granite Frame', 'Porcelain Photo Detail',
+    'Portrait on Polished Black Granite', 'Family Photo Layout', 'Photo and Inscription Pairing', 'Color Portrait Finish',
+    'Memorial Photo Close-Up', 'Installed Portrait Memorial',
+  ]),
+  'slant-markers': makeCategoryGallery('slant-markers', 'Slant Memorials', [
+    'Classic Straight Slant', 'Serpentine Slant Profile', 'Companion Slant Design', 'Angled Inscription Face',
+    'Polished Granite Surface', 'Rock-Pitched Border Detail', 'Carved Emblem Layout', 'Black Granite Slant',
+    'Slant and Base Profile', 'Installed Slant Memorial',
+  ]),
+  'bronze-markers': makeCategoryGallery('bronze-markers', 'Bronze Markers', [
+    'Single Cast Bronze Marker', 'Companion Bronze Marker', 'Raised Lettering Detail', 'Traditional Patina Finish',
+    'Bronze Emblem Close-Up', 'Granite Base Pairing', 'Marker Border Detail', 'Family Name Layout',
+    'Bronze Surface Study', 'Installed Bronze Marker',
+  ]),
+  'bronze-plaques': makeCategoryGallery('bronze-plaques', 'Bronze Plaques', [
+    'Classic Memorial Plaque', 'Bench Dedication Plaque', 'Cast Lettering Detail', 'Traditional Bronze Patina',
+    'Decorative Border Design', 'Family Dedication Layout', 'Plaque on Granite', 'Polished Bronze Surface',
+    'Mounting and Edge Detail', 'Installed Memorial Plaque',
+  ]),
+  'laser-etching': makeCategoryGallery('laser-etching', 'Laser Etching', [
+    'Portrait Laser Etching', 'Landscape Etching', 'Floral Artwork Detail', 'Fine-Line Engraving',
+    'Etched Image on Black Granite', 'Photo Contrast Study', 'Etched Emblem Detail', 'Polished Face Finish',
+    'Image and Inscription Layout', 'Installed Etched Memorial',
+  ]),
+  'child-memorials': makeCategoryGallery('child-memorials', 'Child Memorials', [
+    'Small Arched Tablet', 'Gentle Sculpted Profile', 'Personal Garden Memorial', 'Carved Butterfly Emblem',
+    'Polished Granite Detail', 'Soft Rose Granite Finish', 'Inscription and Motif Layout', 'Heart-Shaped Accent',
+    'Small-Scale Base Detail', 'Installed Child Memorial',
+  ]),
+  'pet-memorials': makeCategoryGallery('pet-memorials', 'Pet Memorials', [
+    'Garden Pet Marker', 'Shaped Companion Tablet', 'Paw-Print Emblem Detail', 'Pet Portrait Design',
+    'Polished Granite Face', 'Custom Name Inscription', 'Natural Garden Stone', 'Black Granite Finish',
+    'Marker and Garden Setting', 'Installed Pet Memorial',
+  ]),
+  'flower-vases': makeCategoryGallery('flower-vases', 'Flower Vases', [
+    'Classic Granite Flower Vase', 'Bronze Memorial Vase', 'Vase with Granite Base', 'Polished Vase Finish',
+    'Vase Opening and Insert Detail', 'Carved Floral Accent', 'Granite Color Pairing', 'Vase Mounting Detail',
+    'Memorial Arrangement View', 'Installed Flower Vase',
+  ]),
+  inscriptions: makeCategoryGallery('inscriptions', 'Inscriptions', [
+    'Traditional Serif Lettering', 'Hand-Cut Inscription Detail', 'Family Name Layout', 'Dates and Dedication',
+    'Carved Emblem with Lettering', 'Deep V-Cut Lettering', 'Gold-Leafted Inscription', 'Polished Face Contrast',
+    'Proofed Memorial Layout', 'Finished Inscription Detail',
+  ]),
+};
+
+const CATEGORY_DETAILS = [
+  { slug: 'single-markers', no: '01', group: 'main', name: 'Single Markers', tag: 'A Quiet, Personal Tribute', kind: 'marker',
+    intro: 'A thoughtful, individual marker with room for a name, dates, and a personal inscription.',
+    blurb: 'Single markers offer a low-profile way to honor one life. Choose a classic flat tablet, a shaped edge, or a more detailed layout, then personalize the face with lettering and a meaningful emblem.',
+    profileShort: 'Flat, bevel, or shaped tablet', finish: 'Polished face with steeled or rock-pitched edge', setting: 'Set level on a prepared foundation',
+    profiles: ['Flat tablet', 'Bevel marker', 'Shaped edge'] },
+  { slug: 'companion-markers', no: '02', group: 'main', name: 'Companion Markers', tag: 'Two Lives, One Shared Design', kind: 'companionMarker',
+    intro: 'A shared marker designed to bring two names and stories together in a balanced composition.',
+    blurb: 'Companion markers provide space for two inscriptions within a single, lower-profile design. Shared lettering, paired emblems, and carefully balanced spacing make the memorial feel cohesive and personal.',
+    profileShort: 'Wide flat or bevel tablet', finish: 'Polished inscription face with a finished border', setting: 'Set level on a prepared foundation',
+    profiles: ['Wide flat tablet', 'Companion bevel', 'Double-panel layout'] },
+  { slug: 'single-monuments', no: '03', group: 'main', name: 'Single Monuments', tag: 'Upright Individual Tributes', kind: 'single',
+    intro: 'A lasting upright tribute shaped around the character and story of one life.',
+    blurb: 'Timeless upright granite tablets and sculpted silhouettes designed to honor an individual life with grace, clarity, and enduring proportion.',
+    profileShort: 'Serpentine, oval, or architectural flat top', finish: 'Polished face with steeled or rock-pitched margins', setting: 'Matching reinforced granite base and foundation',
+    profiles: ['Serpentine top', 'Oval top', 'Architectural flat top'] },
+  { slug: 'companion-monuments', no: '04', group: 'main', name: 'Companion Monuments', tag: 'A Shared Family Legacy', kind: 'companion',
+    intro: 'A wider upright monument that gives two names a single, balanced place of remembrance.',
+    blurb: 'Wide upright monuments bring two names, shared dates, and a common design together in one considered setting. The layout can be symmetrical or joined by a shared motif.',
+    profileShort: 'Pitched, serpentine, or flat-top tablet', finish: 'Polished panels with rock-pitched or steeled margins', setting: 'Granite base with reinforced foundation',
+    profiles: ['Pitched-top tablet', 'Serpentine or oval top', 'Architectural flat top'] },
+  { slug: 'cremation-memorials', no: '05', group: 'main', name: 'Cremation Memorials', tag: 'A Permanent Place of Reflection', kind: 'cremation',
+    intro: 'A personal, enduring memorial that gives a place for reflection and remembrance.',
+    blurb: 'Cremation memorials range from compact tablets to dedicated family designs. Each can include a lasting inscription and be planned in keeping with cemetery guidelines.',
+    profileShort: 'Compact tablet or low marker', finish: 'Polished or honed face', setting: 'Set according to cemetery guidelines',
+    profiles: ['Compact tablet', 'Low marker', 'Memorial with a niche'] },
+  { slug: 'memorial-benches', no: '06', group: 'main', name: 'Memorial Benches', tag: 'Sculpted Seating in Natural Stone', kind: 'bench',
+    intro: 'A welcoming place to pause, remember, and spend time in a meaningful setting.',
+    blurb: 'Granite benches offer a place to sit and remember, pairing solid stone supports with a smooth seat and a personal inscription.',
+    profileShort: 'Curved or straight bench', finish: 'Polished inscription panel with pitched granite supports', setting: 'Placed on a prepared base in garden or cemetery grounds',
+    profiles: ['Curved garden bench', 'Straight bench', 'Bench with inscription panel'] },
+  { slug: 'premium-monuments', no: '07', group: 'main', name: 'Premium Monuments', tag: 'Distinctive Form and Finish', kind: 'premium',
+    intro: 'A more expressive monument with elevated detailing, stone choices, and sculpted profiles.',
+    blurb: 'Premium designs bring together distinctive silhouettes, carefully selected granite, and considered carving or inlay. Each detail is developed with your family before the stone is made.',
+    profileShort: 'Custom sculpted upright design', finish: 'Choice of polished, honed, and textured finishes', setting: 'Designed for the selected cemetery requirements',
+    profiles: ['Sculpted top', 'Multi-piece monument', 'Custom profile'] },
+  { slug: 'memorial-photos', no: '08', group: 'main', name: 'Memorial Photos', tag: 'A Life Remembered in Portrait', kind: 'photo',
+    intro: 'A portrait or photographic detail adds a familiar face to a lasting memorial.',
+    blurb: 'Memorial photographs can be incorporated as a ceramic portrait or another suitable photo detail, with placement and finish chosen to complement the stone and inscription.',
+    profileShort: 'Ceramic portrait or photo detail', finish: 'Weather-suitable photo finish selected for the stone', setting: 'Placed within the monument design',
+    profiles: ['Oval portrait', 'Rectangular photo', 'Photo with decorative frame'] },
+  { slug: 'slant-markers', no: '09', group: 'offered', name: 'Slant Memorials', tag: 'A Readable, Angled Profile', kind: 'slant',
+    intro: 'An angled face brings the inscription forward while retaining a lower, grounded profile.',
+    blurb: 'Slant memorials balance the presence of an upright stone with a lower silhouette. Their angled face makes lettering easy to view and allows for distinctive edge and base treatments.',
+    profileShort: 'Angled face on a low base', finish: 'Polished face with a natural or steeled border', setting: 'Set level on a prepared foundation',
+    profiles: ['Straight slant', 'Serpentine slant', 'Companion slant'] },
+  { slug: 'bronze-markers', no: '10', group: 'offered', name: 'Bronze Markers', tag: 'Classic Bronze, Carefully Detailed', kind: 'bronzeMarker',
+    intro: 'A bronze memorial marker with refined lettering and a durable, traditional finish.',
+    blurb: 'Bronze markers combine a warm metal surface with raised lettering and ornament. Designs can include names, dates, emblems, and a granite base where cemetery rules allow.',
+    profileShort: 'Flat cast bronze marker', finish: 'Traditional bronze patina with raised details', setting: 'Installed to cemetery and foundation requirements',
+    profiles: ['Single bronze marker', 'Companion bronze marker', 'Bronze on granite base'] },
+  { slug: 'bronze-plaques', no: '11', group: 'offered', name: 'Bronze Plaques', tag: 'A Lasting Inscription in Bronze', kind: 'plaque',
+    intro: 'A bronze plaque brings names, words, or a dedication into a compact, considered form.',
+    blurb: 'Bronze plaques suit a range of memorial settings, from a dedication on a bench to a family inscription. Lettering and border details are arranged to remain clear and balanced.',
+    profileShort: 'Rectangular or custom plaque', finish: 'Cast bronze with a selected patina', setting: 'Mounted to a suitable stone or approved surface',
+    profiles: ['Memorial plaque', 'Bench plaque', 'Dedication plaque'] },
+  { slug: 'laser-etching', no: '12', group: 'offered', name: 'Laser Etching', tag: 'Fine Detail on Polished Stone', kind: 'etching',
+    intro: 'Fine etched artwork and imagery bring another layer of personal detail to polished stone.',
+    blurb: 'Laser etching can reproduce meaningful photographs, landscapes, and fine artwork on a suitable polished granite surface. The final image is planned with the memorial layout.',
+    profileShort: 'Etched design on a polished face', finish: 'Polished granite selected for detail and contrast', setting: 'Integrated into the monument design',
+    profiles: ['Portrait etching', 'Landscape etching', 'Decorative artwork'] },
+  { slug: 'child-memorials', no: '13', group: 'offered', name: 'Child Memorials', tag: 'Gentle, Personal Remembrance', kind: 'child',
+    intro: 'A carefully considered memorial shaped with tenderness, care, and family meaning.',
+    blurb: 'Child memorials can use a smaller scale, gentle forms, and meaningful symbols chosen by the family. Every inscription and detail is reviewed with care.',
+    profileShort: 'Small-scale tablet or upright design', finish: 'Polished or honed granite with a considered edge', setting: 'Designed for the cemetery’s requirements',
+    profiles: ['Small tablet', 'Gentle arched top', 'Personal sculpted design'] },
+  { slug: 'pet-memorials', no: '14', group: 'offered', name: 'Pet Memorials', tag: 'Honoring a Faithful Companion', kind: 'pet',
+    intro: 'A personal stone tribute to the companionship and joy of a much-loved pet.',
+    blurb: 'Pet memorials can be made as a garden marker or a more detailed stone tribute. Names, dates, a portrait, or a familiar motif can make the design distinctly personal.',
+    profileShort: 'Garden marker or shaped tablet', finish: 'Polished face with a weather-ready finish', setting: 'Placed in a garden or other suitable setting',
+    profiles: ['Garden marker', 'Shaped tablet', 'Portrait or motif'] },
+  { slug: 'flower-vases', no: '15', group: 'offered', name: 'Flower Vases', tag: 'A Considered Floral Detail', kind: 'vase',
+    intro: 'A lasting place for flowers, selected to complement the memorial and its setting.',
+    blurb: 'Granite and bronze vases provide a practical, graceful way to keep flowers close. Select a style and finish that coordinates with the memorial and cemetery requirements.',
+    profileShort: 'Granite or bronze vase', finish: 'Finish coordinated with the memorial', setting: 'Attached or installed as the cemetery allows',
+    profiles: ['Granite vase', 'Bronze vase', 'Vase with memorial base'] },
+  { slug: 'inscriptions', no: '16', group: 'offered', name: 'Inscriptions', tag: 'Words That Carry a Life Forward', kind: 'inscription',
+    intro: 'Thoughtful lettering gives names, dates, and words of remembrance a lasting place.',
+    blurb: 'Inscriptions are designed to feel personal and clear, balancing letter style, spacing, and any selected emblems. A full-scale proof is reviewed before lettering begins.',
+    profileShort: 'Custom lettering and layout', finish: 'Lettering planned for the selected stone and finish', setting: 'Proofed as part of the memorial design',
+    profiles: ['Traditional lettering', 'Hand-cut inscription', 'Emblems and verses'] },
+];
+
+export const MEMORIAL_CATEGORIES = CATEGORY_DETAILS.map((category) => {
+  const existing = MEMORIALS.find((memorial) => memorial.slug === category.slug);
+  return { ...existing, ...category, gallery: CATEGORY_GALLERIES[category.slug] || [] };
+});
 
 export const GALLERY = [
   { id: 'companion', cat: 'Monuments', title: 'Dual-Panel Companion Monument', text: 'Balanced horizontal tablet with a pitched granite base in natural light.', image: 'companion', alt: 'Dual-panel granite companion monument on a pitched base in a green cemetery lawn', ratio: '4/2.5' },
