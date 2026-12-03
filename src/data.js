@@ -14,17 +14,47 @@ import swPearl from './images/sw-pearl.jpg';
 // Memorial category images
 import singleMarker1 from './images/single-marker-granite-01.webp';
 import singleMarker2 from './images/single-marker-bronze-01.jpg';
+import singleMarker3 from './images/single-marker-granite-02.jpg';
+import singleMarker4 from './images/single-marker-bronze-02.jpg';
+// import singleMarker5 from './images/single-marker-granite-03.jpg';
+import singleMarker6 from './images/single-marker-bronze-03.jpg';
+import singleMarker7 from './images/single-marker-granite-04.jpg';
+import singleMarker8 from './images/single-marker-bronze-04.jpg';
+import singleMarker10 from './images/single-marker-bronze-05.jpg';
 
-import singleMonument1 from './images/hero-arch.jpg';
-import singleMonument2 from './images/hero-flat.jpg';
-import singleMonument3 from './images/heritage.jpg';
 
-import companionMonument1 from './images/companion.jpg';
+import singleMonument1 from './images/single-monument-01.jpg';
+import singleMonument2 from './images/single-monument-02.jpg';
+import singleMonument3 from './images/single-monument-03.jpg';
+import singleMonument4 from './images/single-monument-04.jpg';
+
+
+import companionMonument1 from './images/companion-marker-granite-01.jpg';
+import companionMonument2 from './images/companion-marker-bronze-01.jpg';
+import companionMonument3 from './images/companion-marker-granite-02.jpg';
+import companionMonument4 from './images/companion-marker-bronze-02.jpg';
+import companionMonument5 from './images/companion-marker-granite-03.jpg';
+import companionMonument6 from './images/companion-marker-bronze-03.jpg';
+import companionMonument7 from './images/companion-marker-granite-04.jpg';
+import companionMonument8 from './images/companion-markers-bronze-04.jpg';
+import companionMonument9 from './images/companion-marker-granite-05.jpg';
+import companionMonument10 from './images/companion-marker-bronze-1.webp';
+
 
 import cremation1 from './images/cremation-memorial-01.jpg';
+import cremation2 from './images/cremation-memorial-02.png';
+import cremation3 from './images/cremation-memorial-03.png';
+import cremation4 from './images/cremation-memorial-4.png';
+import cremation5 from './images/cremation-memorial-05.png';
+
+
 
 import bench1 from './images/bench.jpg';
 import bench2 from './images/memorial-benche-01.jpg';
+import bench3 from './images/memorial-benche-02.jpg';
+import bench4 from './images/memorial-benche-03.jpg';
+import bench5 from './images/memorial-benche-04.jpg';
+
 
 import premium1 from './images/premium-monument-01.webp';
 import premium2 from './images/premium-monument-02.jpg';
@@ -33,12 +63,32 @@ import premium4 from './images/premium-monument-04.avif';
 import premium5 from './images/premium-monument-05.jpg';
 
 import memorialPhoto1 from './images/memorial-photo-01.jpg';
+import memorialPhoto2 from './images/memorial-photo-02.jpg';
+import memorialPhoto3 from './images/memorial-photo-03.jpg';
+import memorialPhoto4 from './images/memorial-photo-04.jpg';
+import memorialPhoto5 from './images/memorial-photo-05.webp';
+
 
 import slant1 from './images/single-slant-memorial-01.jpg';
+import slant2 from './images/single-slant-memorial-02.jpg';
+import slant3 from './images/single-slant-memorial-03.jpg';
+import slant4 from './images/single-slant-memorial-04.jpg';
+import slant5 from './images/single-slant-memorial-05.jpg';
+
 
 import bronzePlaque1 from './images/bronze-plaque-01.jpg';
+import bronzePlaque2 from './images/bronze-plaque-02.jpg';
+import bronzePlaque3 from './images/bronze-plaque-03.jpg';
+import bronzePlaque4 from './images/bronze-plaque-04.jpg';
+import bronzePlaque5 from './images/bronze-plaque-05.webp';
+
 
 import laser1 from './images/laser-etching-01.jpg';
+import laser2 from './images/laser-etching-02.jpg';
+import laser3 from './images/laser-etching-03.jpg';
+import laser4 from './images/laser-etching-04.jpg';
+import laser5 from './images/laser-etching-05.jpg';
+
 
 import child1 from './images/child-memorial-01.jpg';
 import child2 from './images/child-memorial-02.jpg';
@@ -131,42 +181,47 @@ export const MEMORIALS = [
 ];
 
 const CATEGORY_IMAGE_ASSETS = {
-  'single-markers': [singleMarker1, singleMarker2],
+  'single-markers': [singleMarker1, singleMarker2, singleMarker3, singleMarker4, singleMarker6, singleMarker7],
 
-  'companion-markers': [],
+  'companion-markers': [ companionMonument1,  companionMonument2, companionMonument3, companionMonument4, companionMonument5, companionMonument6, companionMonument7, companionMonument8, companionMonument9, companionMonument10],
 
   'single-monuments': [
     singleMonument1,
     singleMonument2,
     singleMonument3,
+    singleMonument4,
+    
   ],
 
-  'companion-monuments': [companionMonument1],
+  'companion-monuments': [companionMonument1, companionMonument2, companionMonument3, companionMonument4, companionMonument5, companionMonument6, companionMonument7, companionMonument8, companionMonument9, companionMonument10],
 
-  'cremation-memorials': [cremation1],
+  'cremation-memorials': [cremation1, cremation2, cremation3, cremation4, cremation5],
 
-  'memorial-benches': [bench1, bench2],
+  'memorial-benches': [bench1, bench2, bench3, bench4, bench5],
 
   'premium-monuments': [
     premium1, premium2, premium3, premium4, premium5,
   ],
 
-  'memorial-photos': [memorialPhoto1],
+  'memorial-photos': [memorialPhoto1, memorialPhoto2, memorialPhoto3, memorialPhoto4, memorialPhoto5],
 
-  'slant-markers': [slant1],
+  'slant-markers': [slant1, slant2, slant3, slant4, slant5],
 
-  'bronze-markers': [singleMarker2],
+  'bronze-markers': [
+  singleMarker2, singleMarker4,
+  singleMarker6, singleMarker8, singleMarker10
+],
 
-  'bronze-plaques': [bronzePlaque1],
+  'bronze-plaques': [bronzePlaque1,bronzePlaque2,bronzePlaque3,bronzePlaque4,bronzePlaque5],
 
-  'laser-etching': [laser1],
+  'laser-etching': [laser1, laser2, laser3, laser4, laser5],
 
   'child-memorials': [
     child1, child2, child3, child4, child5,
   ],
 
   'pet-memorials': [
-    pet1, pet2, pet3, pet4, pet5, pet6,
+    pet1, pet2, pet3, pet4, pet5,
   ],
 
   'flower-vases': [
