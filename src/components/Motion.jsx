@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useInView, prefersReducedMotion } from '../hooks.js';
+import { useInView, useReducedMotion } from '../hooks.js';
 
 /** Scroll-triggered reveal. variants: up | fade | left | right | scale */
 export function Reveal({ as: Tag = 'div', variant = 'up', delay = 0, className = '', children, ...rest }) {
@@ -29,9 +29,14 @@ export function SplitHeading({ as: Tag = 'h2', text, em, className = '', delay =
 /** Gentle scroll parallax: moves its child image by a fraction of scroll offset. */
 export function Parallax({ speed = 0.08, className = '', children }) {
   const wrap = useRef(null);
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
     const el = wrap.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
+    if (reducedMotion) {
+      el.style.setProperty('--py', '0px');
+      return;
+    }
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -46,6 +51,6 @@ export function Parallax({ speed = 0.08, className = '', children }) {
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
-  }, [speed]);
+  }, [speed, reducedMotion]);
   return <div ref={wrap} className={`parallax ${className}`}><div className="parallax-inner">{children}</div></div>;
 }

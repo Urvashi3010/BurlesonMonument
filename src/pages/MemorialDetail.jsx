@@ -178,15 +178,15 @@ export default function MemorialDetail({ slug }) {
             <p className="muted small">Add files named 01.jpg–10.jpg under public/images/memorials/{memorial.slug}/. Loaded photos open in the Lightbox.</p>
           </Reveal>
           <div className="memorial-gallery">
-            {gallery.map((image) => (
-              <div className="memorial-gallery-item" key={image.id}>
+            {gallery.map((image, index) => (
+              <Reveal as="article" className="memorial-gallery-item" delay={index % 4 * 60} key={image.id}>
                 <MemorialPhoto
                   item={image}
                   onLoaded={(loadedImage) => setAvailablePhotos((photos) => ({ ...photos, [loadedImage.id]: loadedImage }))}
                   onOpen={openPhoto}
                 />
                 <p className="memorial-gallery-caption">{image.title}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
